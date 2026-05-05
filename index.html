@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Elon & Steve - 与传奇对话</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(180deg, #000 0%, #1a1a1a 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: #888;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: #0a0a0a;
+        }
+
+        .features h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #111;
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        /* Demo Section */
+        .demo {
+            padding: 6rem 2rem;
+            background: #000;
+        }
+
+        .demo h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #111;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .demo-chat {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .demo-message {
+            padding: 1.5rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .demo-user {
+            background: #222;
+            align-self: flex-end;
+        }
+
+        .demo-ai {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            align-self: flex-start;
+            border-left: 3px solid #4a9eff;
+        }
+
+        .demo-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 6rem 2rem;
+            background: #0a0a0a;
+        }
+
+        .pricing h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #111;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #4a9eff;
+            box-shadow: 0 0 30px rgba(74, 158, 255, 0.3);
+        }
+
+        .pricing-card.featured::before {
+            content: '最受欢迎';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4a9eff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: #888;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: #4a9eff;
+            font-weight: bold;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 6rem 2rem;
+            background: #000;
+        }
+
+        .faq h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #111;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: #1a1a1a;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: #888;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            background: #0a0a0a;
+            text-align: center;
+            color: #666;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+            }
+
+            .features,
+            .demo,
+            .pricing,
+            .faq {
+                padding: 4rem 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>与传奇对话</h1>
+        <p>当你的决策需要埃隆·马斯克的第一性原理<br>当你的产品需要史蒂夫·乔布斯的完美主义</p>
+        <div class="cta-buttons">
+            <a href="#pricing" class="btn btn-primary">立即订阅</a>
+            <a href="#demo" class="btn btn-secondary">查看演示</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>两位传奇，随时待命</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>策略官 · 马斯克</h3>
+                <p>用第一性原理思考，从物理定律推导商业决策。适合战略规划、投资分析、创业方向。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍎</div>
+                <h3>营销官 · 乔布斯</h3>
+                <p>用极致简约主义打造产品，让用户爱上而非仅仅满意。适合产品定位、营销策略、品牌设计。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>7×24 小时在线</h3>
+                <p>不需要预约，不需要等待。任何问题，立即得到传奇级别的回答。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>私密对话</h3>
+                <p>你的商业机密，只有你知道。所有对话端到端加密，绝不用于训练。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>深度分析</h3>
+                <p>不是泛泛而谈，而是基于真实传记和决策框架的深度分析。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3> actionable 建议</h3>
+                <p>不只是理论，而是可以立即执行的具体行动方案。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <h2>真实对话演示</h2>
+        <div class="demo-container">
+            <div class="demo-chat">
+                <div class="demo-message demo-user">
+                    <div class="demo-label">用户提问</div>
+                    <p>我想做一个新的智能手表，应该怎么定位？</p>
+                </div>
+                <div class="demo-message demo-ai">
+                    <div class="demo-label">🍎 乔布斯</div>
+                    <p>首先，忘掉"智能手表"这个概念。<br><br>用户不需要另一个"智能设备"。他们需要的是——<strong>延长生命</strong>。<br><br>如果你的手表不能让用户多活一年，那它就不值得存在。<br><br>问自己：<br>1. 这个功能能救命吗？<br>2. 用户会因为它而爱上产品吗？<br>3. 这足够简约吗？<br><br>如果答案是否定的，砍掉它。<br><br>我们不是在做手表。我们是在做——<strong>你的私人健康守护者</strong>。<br><br>这，才是值得做的产品。</p>
+                </div>
+                <div class="demo-message demo-user">
+                    <div class="demo-label">用户提问</div>
+                    <p>现在投资比特币还是黄金更好？</p>
+                </div>
+                <div class="demo-message demo-ai">
+                    <div class="demo-label">🚀 马斯克</div>
+                    <p>从第一性原理来看：<br><br><strong>黄金</strong>：<br>- 储量有限，但开采成本越来越高<br>- 作为避险资产，价值来自共识<br>- 实际应用价值几乎为零<br><br><strong>比特币</strong>：<br>- 总量固定 2100 万枚<br>- 去中心化，不可审查<br>- 数字时代的"黄金"<br><br>但关键问题是——<strong>这能加速可持续能源吗？这能让人类成为多行星物种吗？</strong><br><br>如果不能，为什么要投资？<br><br>我的建议：<br>1. 如果你相信加密货币的未来，投比特币<br>2. 如果你想避险，黄金更稳定<br>3. 但最好的投资——是投资改变人类文明的公司<br><br>比如 Tesla。比如 SpaceX。<br><br>（开玩笑的，这不是投资建议）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2>简单的定价</h2>
+        <p class="pricing-subtitle">选择适合你的方案，随时取消</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>免费体验</h3>
+                <div class="price">¥0</div>
+                <div class="price-period">永久免费</div>
+                <ul class="pricing-features">
+                    <li>每日 3 次提问</li>
+                    <li>基础回答</li>
+                    <li>标准响应速度</li>
+                    <li>社区支持</li>
+                </ul>
+                <a href="#" class="btn btn-secondary" style="width: 100%">开始体验</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>专业版</h3>
+                <div class="price">¥99</div>
+                <div class="price-period">每月</div>
+                <ul class="pricing-features">
+                    <li>无限次提问</li>
+                    <li>深度分析回答</li>
+                    <li>优先响应队列</li>
+                    <li>导出对话记录</li>
+                    <li>邮件支持</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width: 100%">立即订阅</a>
+            </div>
+            <div class="pricing-card">
+                <h3>企业版</h3>
+                <div class="price">¥499</div>
+                <div class="price-period">每月</div>
+                <ul class="pricing-features">
+                    <li>包含专业版所有功能</li>
+                    <li>API 接入</li>
+                    <li>定制专属人格</li>
+                    <li>专属客户经理</li>
+                    <li>SLA 服务保障</li>
+                </ul>
+                <a href="#" class="btn btn-secondary" style="width: 100%">联系销售</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <h2>常见问题</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Q: 这是真人还是 AI？</div>
+                <div class="faq-answer">A: 这是基于 Walter Isaacson 传记训练的 AI，学习了马斯克和乔布斯的思维模式、决策框架和说话风格。不是真人，但能提供传奇级别的思考角度。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 回答准确吗？</div>
+                <div class="faq-answer">A: 我们基于真实传记和历史决策记录训练，但不能保证 100% 准确。建议作为参考，而非绝对真理。重大决策请咨询专业人士。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 可以随时取消订阅吗？</div>
+                <div class="faq-answer">A: 可以。随时取消，无违约金。取消后当月仍可继续使用，下月不再扣费。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 支持哪些支付方式？</div>
+                <div class="faq-answer">A: 支持支付宝、微信支付、信用卡。企业版支持对公转账和开具发票。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q: 我的对话会被用于训练吗？</div>
+                <div class="faq-answer">A: 不会。所有对话端到端加密，仅用于为你提供服务的必要处理。我们不会用你的数据训练模型，也不会分享给第三方。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ask Elon & Steve. All rights reserved.</p>
+        <p>
+            <a href="#">服务条款</a> · 
+            <a href="#">隐私政策</a> · 
+            <a href="#">联系我们</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #444;">
+            免责声明：本服务提供的建议仅供参考，不构成投资建议、法律建议或专业建议。重大决策请咨询专业人士。
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ toggle (future enhancement)
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Add toggle logic here
+            });
+        });
+    </script>
+</body>
+</html>
